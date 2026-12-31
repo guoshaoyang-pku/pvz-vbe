@@ -2,6 +2,10 @@
 
 A reproducible research project for **Vasebreaker Endless (VBE)** in the original Plants vs. Zombies (2009).
 
+> **Status (2026-12-31 source-alignment pass):** `vbe/sim.py` now runs on native-source-derived layout, resource, zombie, Jack-in-the-Box and Gargantuar state machines (`vbe/native_layout.py`, `vbe/native_resources.py`, `vbe/native_zombie.py`). It starts at 0 sun, requires dropped seed packets (no Plantern purchase), enforces Cherry Bomb recharge, clickable/expiring coins, zombie walking/eating, and 3×3 Jack / Gargantuar smash+Imp mechanics.
+>
+> **Remaining gate:** native `main.pak`/`properties` are still absent, so runtime golden-trace parity has **not** been executed. All outputs are labelled `source-aligned-diagnostic` and are **not leaderboard-eligible** until tick-by-tick native traces pass. See [`docs/ENGINE_PARITY_AND_METRICS_AUDIT.md`](docs/ENGINE_PARITY_AND_METRICS_AUDIT.md).
+
 ## Goal
 
 Build and evaluate an agent that survives as many rounds as possible using legal in-game actions. Study whether a robust long-run policy exists after the enemy mix reaches its late-game limit. No guaranteed-infinite solver or benchmark result is claimed yet.

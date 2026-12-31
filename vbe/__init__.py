@@ -1,10 +1,11 @@
 """Deterministic Vasebreaker Endless (VBE) simulator & benchmark harness."""
 
 from .sim import (
-    COLS,
+    MAX_ROWS as ROWS,
+    MAX_COLS as COLS,
     PLANTERN_COST,
-    ROWS,
     VBEGame,
+    VBEMetrics,
     Vase,
     VaseContentType,
     generate_vbe_board,
@@ -12,12 +13,11 @@ from .sim import (
 from .solver import BlindHeuristicPolicy, OracleBaselinePolicy
 
 __all__ = [
-    "ROWS",
-    "COLS",
     "PLANTERN_COST",
     "VaseContentType",
     "Vase",
     "VBEGame",
+    "VBEMetrics",
     "generate_vbe_board",
     "BlindHeuristicPolicy",
     "OracleBaselinePolicy",

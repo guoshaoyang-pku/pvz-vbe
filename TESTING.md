@@ -21,17 +21,17 @@ cmake -S external/PvZ-Portable -B build/pvz-portable -G Ninja -DCMAKE_BUILD_TYPE
 cmake --build build/pvz-portable -j$(sysctl -n hw.ncpu)
 ```
 
-## 2. Unit & Parity Tests
+## 2. Unit & Sanity Tests (source-aligned, not runtime parity)
 
-Verify Vasebreaker Endless pot distributions, Gargantuar scaling (`clamp(stage // 10, 0, 8)`), leaf vases, sun drops (`Rand(3)+1`), Plantern cost (`25`), determinism, and blind observation isolation:
+Verify source-aligned VBE invariants: native weighted layout, pot distributions, Gargantuar scaling (`clamp(stage // 10, 0, 8)`), leaf vases, sun drops (`Rand(3)+1`), 0 initial sun, clickable/expiring sun and seed-packet coins, no Plantern purchase, Cherry Bomb recharge, Jack countdown, Gargantuar Imp throw, determinism, and blind observation isolation. These tests lock source semantics but do **not** establish runtime golden-trace equivalence; see `docs/ENGINE_PARITY_AND_METRICS_AUDIT.md`.
 
 ```bash
 python3 -m unittest discover -s tests -v
 ```
 
-## 3. Vasebreaker Endless Harness (Sanity vs. Full-Streak Benchmark)
+## 3. Vasebreaker Endless Harness (Source-Aligned Sanity vs. Full-Streak Benchmark)
 
-Quick sanity check (1 seed, 3 rounds, ASCII board dump):
+All outputs from this section are **source-aligned-diagnostic only** and must not be reported as original-game or leaderboard-eligible results until native golden traces pass. Quick sanity check (1 seed, 3 rounds, ASCII board dump):
 
 ```bash
 python3 scripts/run_vbe_bench.py --mode sanity --policy blind --dump-board
