@@ -12,3 +12,7 @@ checkpoints/
 *.pak
 *.mp4
 *.zip
+
+# Local native engine checkout & build outputs
+build/
+external/
